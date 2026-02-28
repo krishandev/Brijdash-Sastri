@@ -1,65 +1,174 @@
 import Image from "next/image";
+import Link from "next/link";
+import { Phone, MessageCircle } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <main>
+
+      {/* HERO SECTION */}
+      <section className="bg-gradient-to-r from-orange-50 to-yellow-50 py-16">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+
+          {/* Left Content */}
+          <div>
+            <h1 className="text-3xl md:text-5xl font-bold text-gray-800 leading-tight">
+              अपने नगर में <span className="text-orange-600">श्रीमद्भागवत कथा</span> करवाएं
+            </h1>
+
+            <p className="mt-6 text-lg text-gray-600">
+              भजन संध्या एवं धार्मिक कार्यक्रम हेतु संपर्क करें।
+              रीवा (म.प्र.) एवं आसपास उपलब्ध।
+            </p>
+
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <a
+                href="tel:9752952327"
+                className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg flex items-center justify-center gap-2 transition"
+              >
+                <Phone size={18} /> अभी कॉल करें
+              </a>
+
+              <a
+                href="https://wa.me/919752952327"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg flex items-center justify-center gap-2 transition"
+              >
+                <MessageCircle size={18} /> WhatsApp करें
+              </a>
+            </div>
+          </div>
+
+          {/* Hero Image */}
+          <div className="relative w-full h-[350px] md:h-[450px]">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/brijdas.png"
+              alt="Bhagwat Katha"
+              fill
+              className="object-cover object-top rounded-2xl shadow-lg"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
         </div>
-      </main>
-    </div>
+      </section>
+
+
+      {/* ABOUT SECTION */}
+      <section className="py-20">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+          <div className="relative w-full h-[350px]">
+            <Image
+              src="/guru.png"
+              alt="Guru Ji"
+              fill
+              className="object-cover object-top rounded-2xl shadow-lg"
+            />
+          </div>
+
+          <div>
+            <h2 className="text-3xl font-bold text-gray-800">
+              ब्रिजदाश शास्त्री जी
+            </h2>
+            <p className="mt-4 text-gray-600 leading-relaxed">
+              श्रीमद्भागवत कथाकार एवं भजन गायक।
+              जन्म – 30 दिसंबर 1988।
+              निवास – रीवा, मध्यप्रदेश।
+            </p>
+
+            <Link
+              href="/about"
+              className="inline-block mt-6 text-orange-600 font-semibold hover:underline"
+            >
+              और जानें →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+
+      {/* SERVICES SECTION */}
+      <section className="bg-gray-50 py-20">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+
+          <h2 className="text-3xl font-bold text-gray-800">
+            हमारी सेवाएं
+          </h2>
+
+          <div className="mt-12 grid md:grid-cols-3 gap-8">
+
+            {[
+              { title: "श्रीमद्भागवत कथा", img: "/katha.png" },
+              { title: "भजन संध्या", img: "/katha1.png" },
+              { title: "संगीत साधना केन्द्र", img: "/katha2.png" },
+            ].map((service, index) => (
+              <div key={index} className="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden">
+                <div className="relative w-full h-48">
+                  <Image
+                    src={service.img}
+                    alt={service.title}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-orange-600">
+                    {service.title}
+                  </h3>
+                </div>
+              </div>
+            ))}
+
+          </div>
+        </div>
+      </section>
+
+
+      {/* YOUTUBE VIDEO SECTION */}
+      <section className="py-20">
+        <div className="max-w-5xl mx-auto px-6 text-center">
+
+          <h2 className="text-3xl font-bold text-gray-800 mb-10">
+            कथा वीडियो
+          </h2>
+
+          <div className="aspect-video rounded-2xl overflow-hidden shadow-lg">
+            <iframe
+              className="w-full h-full"
+              src="https://www.youtube.com/embed/PbkyB3c1ET0"
+              title="Bhagwat Katha Video"
+              allowFullScreen
+            ></iframe>
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* GALLERY PREVIEW */}
+      <section className="bg-gray-100 py-20">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+
+          <h2 className="text-3xl font-bold text-gray-800 mb-12">
+            कार्यक्रम झलकियां
+          </h2>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[1,2,3].map((item) => (
+              <div key={item} className="relative w-full h-64">
+                <Image
+                  src="/brijdas4.png"
+                  alt="Event"
+                  fill
+                  className="object-cover rounded-xl"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+    </main>
   );
 }
